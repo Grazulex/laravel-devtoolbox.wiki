@@ -10,14 +10,14 @@ A powerful Laravel package that provides comprehensive artisan commands to scan,
 
 Laravel Devtoolbox is a comprehensive developer toolkit that revolutionizes how you analyze and debug Laravel applications. It provides:
 
-• 🔎 **Deep Application Scanning** - Complete analysis of models, routes, services, and more
-• 🧠 **Model Introspection** - Analyze Eloquent models, relationships, and usage patterns  
-• 🛣️ **Route Analysis** - Inspect routes, detect unused ones, and analyze middleware
-• 📦 **Service Container Analysis** - Examine bindings, singletons, and providers
-• ⚙️ **Environment Auditing** - Compare configuration files and detect inconsistencies
-• 🔄 **SQL Query Tracing** - Monitor and analyze database queries for specific routes
-• 📊 **Multiple Export Formats** - JSON, Markdown, Mermaid diagrams, and more
-• 🛠 **Developer Experience** - Rich console output with actionable insights
+- 🔎 **Deep Application Scanning** - Complete analysis of models, routes, services, and more
+- 🧠 **Model Introspection** - Analyze Eloquent models, relationships, and usage patterns  
+- 🛣️ **Route Analysis** - Inspect routes, detect unused ones, and analyze middleware
+- 📦 **Service Container Analysis** - Examine bindings, singletons, and providers
+- ⚙️ **Environment Auditing** - Compare configuration files and detect inconsistencies
+- 🔄 **SQL Query Tracing** - Monitor and analyze database queries for specific routes
+- 📊 **Multiple Export Formats** - JSON, Markdown, Mermaid diagrams, and more
+- 🛠 **Developer Experience** - Rich console output with actionable insights
 
 ## 🚀 Quick Navigation
 
