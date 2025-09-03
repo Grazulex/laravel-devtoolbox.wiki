@@ -1,10 +1,10 @@
 #!/bin/bash
 
-# Laravel Devtoolbox - Performance Monitoring Script
-# Monitor SQL performance for critical application routes
+# Laravel Devtoolbox - Performance Monitoring Script v1.5
+# Comprehensive performance monitoring with new v1.5 commands
 
-echo "⚡ Laravel Devtoolbox - Performance Monitor"
-echo "=========================================="
+echo "⚡ Laravel Devtoolbox - Performance Monitor v1.5"
+echo "================================================="
 date
 echo
 
@@ -12,9 +12,34 @@ echo
 OUTPUT_DIR="storage/devtoolbox/performance"
 LOG_DIR="$OUTPUT_DIR/logs"
 REPORTS_DIR="$OUTPUT_DIR/reports"
+DATE=$(date +%Y%m%d_%H%M%S)
 
 # Create directories
 mkdir -p "$OUTPUT_DIR" "$LOG_DIR" "$REPORTS_DIR"
+
+echo "🧠 Memory Analysis"
+echo "=================="
+php artisan dev:performance:memory --detailed
+php artisan dev:performance:memory --format=json > "$REPORTS_DIR/memory-$DATE.json"
+echo
+
+echo "📊 Slow Query Detection"
+echo "======================="
+php artisan dev:performance:slow-queries --threshold=500 --duplicates --limit=10
+php artisan dev:performance:slow-queries --format=json > "$REPORTS_DIR/slow-queries-$DATE.json"
+echo
+
+echo "💾 Cache Performance Analysis"
+echo "============================="
+php artisan dev:cache:analysis --detailed --recommendations
+php artisan dev:cache:analysis --format=json > "$REPORTS_DIR/cache-$DATE.json"
+echo
+
+echo "⚙️ Queue Health Check"
+echo "====================="
+php artisan dev:queue:analysis --failed-jobs
+php artisan dev:queue:analysis --format=json > "$REPORTS_DIR/queue-$DATE.json"
+echo
 
 # Define critical routes to monitor
 CRITICAL_ROUTES=(
@@ -28,25 +53,16 @@ CRITICAL_ROUTES=(
     "admin.dashboard"
 )
 
-# Define critical URLs (for routes without names)
-CRITICAL_URLS=(
-    "/api/status"
-    "/api/health"
-    "/webhooks/payment"
-)
-
-# Performance thresholds
-SLOW_QUERY_THRESHOLD=100  # milliseconds
-MAX_QUERIES_THRESHOLD=20
-TOTAL_TIME_THRESHOLD=500  # milliseconds
-
-echo "🔍 Monitoring $(( ${#CRITICAL_ROUTES[@]} + ${#CRITICAL_URLS[@]} )) critical endpoints..."
-echo
-
-# 1. Test critical named routes
-echo "📍 Testing named routes..."
+echo "🛣️ Route-Specific Performance Analysis"
+echo "======================================"
 for route in "${CRITICAL_ROUTES[@]}"; do
-    echo "   🔎 Testing route: $route"
+    echo "   📊 Analyzing route: $route"
+    
+    # Memory analysis for route
+    php artisan dev:performance:memory --route="$route" > "$LOG_DIR/memory-$route-$DATE.log" 2>&1
+    
+    # Slow queries for route
+    php artisan dev:performance:slow-queries --route="$route" --threshold=1000 > "$LOG_DIR/queries-$route-$DATE.log" 2>&1
     
     # Skip if route doesn't exist
     if ! php artisan route:list --name="$route" &>/dev/null; then

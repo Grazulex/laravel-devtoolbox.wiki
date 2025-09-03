@@ -34,7 +34,7 @@
 ## 🎨 Specialized
 
 • [💡 Examples](Examples)
-• [⚡ Performance Tips](Performance-Tips)
+• [⚡ Performance Monitoring](Performance-Monitoring)
 • [🐛 Troubleshooting](Troubleshooting)
 
 ## 🛠️ Technical

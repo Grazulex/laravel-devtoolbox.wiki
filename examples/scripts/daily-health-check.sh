@@ -1,41 +1,83 @@
 #!/bin/bash
 
-# Laravel Devtoolbox - Daily Development Health Check
-# Run this script daily to check for common issues and maintain code quality
+# Laravel Devtoolbox - Daily Development Health Check v1.5
+# Enhanced daily monitoring with performance analysis
 
-echo "🔍 Laravel Devtoolbox - Daily Health Check"
-echo "=========================================="
+echo "🔍 Laravel Devtoolbox - Daily Health Check v1.5"
+echo "==============================================="
 date
 echo
 
 # Create output directory
-mkdir -p storage/devtoolbox/daily
+DATE=$(date +%Y-%m-%d)
+REPORT_DIR="storage/devtoolbox/daily/$DATE"
+mkdir -p "$REPORT_DIR"
 
-# 0. Enhanced application overview (NEW!)
-echo "📊 Getting enhanced application overview..."
-php artisan dev:about+ --extended --performance --format=json --output=storage/devtoolbox/daily/about.json 2>/dev/null
+echo "📊 Daily Report Directory: $REPORT_DIR"
+echo
+
+# NEW v1.5: Performance Analysis
+echo "⚡ Performance Analysis (v1.5)"
+echo "=============================="
+
+# Memory analysis
+echo "🧠 Memory Analysis..."
+php artisan dev:performance:memory --detailed > "$REPORT_DIR/memory.txt"
+php artisan dev:performance:memory --format=json > "$REPORT_DIR/memory.json"
+MEMORY_USAGE=$(php artisan dev:performance:memory --format=json | jq -r '.data.memory.usage_percentage // "N/A"')
+echo "   Memory Usage: ${MEMORY_USAGE}%"
+
+# Slow queries
+echo "📊 Slow Query Analysis..."
+php artisan dev:performance:slow-queries --threshold=1000 --duplicates > "$REPORT_DIR/slow-queries.txt"
+php artisan dev:performance:slow-queries --format=json > "$REPORT_DIR/slow-queries.json"
+SLOW_QUERIES=$(php artisan dev:performance:slow-queries --format=json | jq -r '.data.slow_queries.count // 0')
+echo "   Slow Queries Found: $SLOW_QUERIES"
+
+# Cache analysis
+echo "💾 Cache Performance..."
+php artisan dev:cache:analysis --detailed --recommendations > "$REPORT_DIR/cache.txt"
+php artisan dev:cache:analysis --format=json > "$REPORT_DIR/cache.json"
+CACHE_HIT=$(php artisan dev:cache:analysis --format=json | jq -r '.data.cache.hit_ratio // "N/A"')
+echo "   Cache Hit Ratio: ${CACHE_HIT}%"
+
+# Queue analysis
+echo "⚙️ Queue Health..."
+php artisan dev:queue:analysis --failed-jobs > "$REPORT_DIR/queue.txt"
+php artisan dev:queue:analysis --format=json > "$REPORT_DIR/queue.json"
+FAILED_JOBS=$(php artisan dev:queue:analysis --format=json | jq -r '.data.failed_jobs.total_failed // 0')
+echo "   Failed Jobs: $FAILED_JOBS"
+
+echo
+
+# Enhanced application overview
+echo "📊 Enhanced Application Overview"
+echo "==============================="
+php artisan dev:about+ --extended --performance --format=json --output="$REPORT_DIR/about.json" 2>/dev/null
 echo "✅ Application overview saved"
 echo
 
-# 1. Check for unused routes
-echo "📍 Checking for unused routes..."
+# Check for unused routes
+echo "📍 Route Analysis"
+echo "================"
 UNUSED_ROUTES=$(php artisan dev:routes:unused --format=count 2>/dev/null | jq -r '.count // 0')
 if [ "$UNUSED_ROUTES" -gt 0 ]; then
     echo "⚠️  Found $UNUSED_ROUTES unused routes"
-    php artisan dev:routes:unused --format=json --output=storage/devtoolbox/daily/unused-routes.json
+    php artisan dev:routes:unused --format=json --output="$REPORT_DIR/unused-routes.json"
 else
     echo "✅ No unused routes found"
 fi
 echo
 
-# 2. Model overview
-echo "📊 Checking models..."
+# Model overview
+echo "📊 Model Analysis"
+echo "================"
 MODEL_COUNT=$(php artisan dev:models --format=count 2>/dev/null | jq -r '.count // 0')
 echo "📄 Found $MODEL_COUNT models"
 
 # Check for models without relationships (potential orphans)
-php artisan dev:models --format=json --output=storage/devtoolbox/daily/models.json 2>/dev/null
-ORPHAN_MODELS=$(jq '[.data[] | select(.relationships | length == 0)] | length' storage/devtoolbox/daily/models.json 2>/dev/null || echo "0")
+php artisan dev:models --format=json --output="$REPORT_DIR/models.json" 2>/dev/null
+ORPHAN_MODELS=$(jq '[.data[] | select(.relationships | length == 0)] | length' "$REPORT_DIR/models.json" 2>/dev/null || echo "0")
 if [ "$ORPHAN_MODELS" -gt 0 ]; then
     echo "⚠️  Found $ORPHAN_MODELS models without relationships"
 else

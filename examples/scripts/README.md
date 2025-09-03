@@ -1,25 +1,53 @@
 # Scripts Directory
 
-This directory contains ready-to-use automation scripts for Laravel Devtoolbox.
+This directory contains ready-to-use automation scripts for Laravel Devtoolbox v1.5.
 
 ## Available Scripts
 
-### `daily-health-check.sh` (ENHANCED!)
-**Purpose:** Comprehensive daily application health check with new features  
+### `daily-health-check.sh` (ENHANCED v1.5!)
+**Purpose:** Comprehensive daily application health check with performance monitoring  
 **Usage:** `./daily-health-check.sh`  
-**Output:** `storage/devtoolbox/daily/`
+**Output:** `storage/devtoolbox/daily/YYYY-MM-DD/`
 
 **Features:**
-- Enhanced application overview (NEW!)
-- Checks for unused routes
-- Analyzes model relationships
-- Validates environment consistency
-- Container binding analysis (NEW!)
-- Service provider performance (NEW!)
-- Generates summary report
-- Provides recommendations
+- **NEW v1.5:** Memory usage analysis
+- **NEW v1.5:** Slow query detection
+- **NEW v1.5:** Cache performance analysis
+- **NEW v1.5:** Queue health monitoring
+- Enhanced application overview
+- Unused routes detection
+- Model relationship analysis
+- Environment consistency validation
+- Daily performance summary
 
-### `sql-performance-analysis.sh` (NEW!)
+### `performance-monitor.sh` (UPDATED v1.5!)
+**Purpose:** Real-time performance monitoring with new v1.5 commands  
+**Usage:** `./performance-monitor.sh`  
+**Output:** `storage/devtoolbox/performance/`
+
+**Features:**
+- **NEW v1.5:** Memory usage analysis with detailed breakdown
+- **NEW v1.5:** Slow query detection with N+1 problem identification
+- **NEW v1.5:** Cache performance analysis and recommendations
+- **NEW v1.5:** Queue health check and failed job analysis
+- Route-specific performance monitoring
+- Performance threshold alerts
+- JSON export for monitoring tools
+
+### `ci-performance-gates.sh` (NEW v1.5!)
+**Purpose:** CI/CD performance gates for deployment pipelines  
+**Usage:** `./ci-performance-gates.sh`  
+**Exit Codes:** 0 = pass, 1 = fail
+
+**Features:**
+- Memory usage gates (< 80%)
+- Slow query thresholds (< 5 queries)
+- Cache hit ratio validation (> 85%)
+- Failed job limits (< 10 jobs)
+- Automated CI/CD integration
+- Performance trend monitoring
+
+### `sql-performance-analysis.sh`
 **Purpose:** Comprehensive SQL performance analysis and N+1 problem detection  
 **Usage:** `./sql-performance-analysis.sh`  
 **Output:** `storage/devtoolbox/sql-analysis/`

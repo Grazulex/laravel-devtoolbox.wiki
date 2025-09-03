@@ -176,34 +176,153 @@ php artisan dev:security:unprotected-routes --format=json --output=review/$DATE/
 echo \"📁 Review documentation saved to review/$DATE/\"
 ```
 
-### Performance Monitoring
+### Performance Monitoring (v1.5)
 
 ```bash
 #!/bin/bash
-# performance-monitor.sh - Monitor application performance
+# performance-monitor.sh - Monitor application performance with v1.5 commands
 
-echo \"⚡ Laravel Devtoolbox Performance Monitor\"
+echo "⚡ Laravel Devtoolbox Performance Monitor v1.5"
 
-# Critical routes to monitor
-ROUTES=(\"dashboard\" \"users.index\" \"api.orders\" \"reports.daily\")
+# Memory analysis
+echo "🧠 Memory Analysis:"
+php artisan dev:performance:memory --detailed
 
-for route in \"${ROUTES[@]}\"; do
-    echo \"📊 Analyzing route: $route\"
-    
-    # Check for N+1 problems
-    php artisan dev:sql:duplicates --route=$route --threshold=1 --auto-explain
-    
-    # Trace SQL performance
-    php artisan dev:sql:trace --route=$route --include-bindings
+# Slow query detection
+echo "📊 Slow Query Analysis:"
+php artisan dev:performance:slow-queries --threshold=500 --duplicates --limit=10
+
+# Cache performance
+echo "💾 Cache Performance:"
+php artisan dev:cache:analysis --detailed --recommendations
+
+# Queue health check
+echo "⚙️ Queue Health Check:"
+php artisan dev:queue:analysis --failed-jobs
+
+# Critical routes monitoring
+echo "🛣️ Critical Routes Analysis:"
+ROUTES=("dashboard" "users.index" "api.orders" "reports.daily")
+
+for route in "${ROUTES[@]}"; do
+    echo "   📊 Route: $route"
+    php artisan dev:performance:memory --route=$route
+    php artisan dev:performance:slow-queries --route=$route --threshold=1000
 done
 
-# Service provider performance
-echo \"🔧 Service Provider Performance:\"
-php artisan dev:providers:timeline --slow-threshold=50
+# Performance summary
+echo "📈 Performance Summary:"
+MEMORY_USAGE=$(php artisan dev:performance:memory --format=json | jq -r '.data.memory.usage_percentage // "N/A"')
+echo "   Memory Usage: ${MEMORY_USAGE}%"
 
-# Container analysis
-echo \"📦 Container Analysis:\"
-php artisan dev:container:bindings --show-resolved --group-by=singleton
+# Export daily report
+DATE=$(date +%Y%m%d)
+mkdir -p storage/performance-reports
+php artisan dev:performance:memory --format=json > storage/performance-reports/memory-$DATE.json
+php artisan dev:cache:analysis --format=json > storage/performance-reports/cache-$DATE.json
+php artisan dev:queue:analysis --format=json > storage/performance-reports/queue-$DATE.json
+```
+
+### Performance Automation & CI/CD Integration
+
+```bash
+#!/bin/bash
+# ci-performance-gates.sh - Performance gates for CI/CD pipeline
+
+echo "🚀 Running Performance Gates for CI/CD"
+
+# Memory usage gate
+echo "🧠 Checking Memory Usage..."
+MEMORY_USAGE=$(php artisan dev:performance:memory --format=json | jq -r '.data.memory.usage_percentage // "0"')
+MEMORY_INT=${MEMORY_USAGE%.*}
+
+if [ "$MEMORY_INT" -gt 80 ]; then
+  echo "❌ Memory usage too high: ${MEMORY_USAGE}% (threshold: 80%)"
+  exit 1
+fi
+echo "✅ Memory usage OK: ${MEMORY_USAGE}%"
+
+# Slow queries gate
+echo "📊 Checking for Slow Queries..."
+SLOW_QUERIES=$(php artisan dev:performance:slow-queries --format=json | jq -r '.data.slow_queries.count // 0')
+
+if [ "$SLOW_QUERIES" -gt 5 ]; then
+  echo "❌ Too many slow queries: $SLOW_QUERIES (threshold: 5)"
+  exit 1
+fi
+echo "✅ Slow queries OK: $SLOW_QUERIES"
+
+# Cache hit ratio gate
+echo "💾 Checking Cache Performance..."
+CACHE_HIT_RATIO=$(php artisan dev:cache:analysis --format=json | jq -r '.data.cache.hit_ratio // 0')
+CACHE_INT=${CACHE_HIT_RATIO%.*}
+
+if [ "$CACHE_INT" -lt 85 ]; then
+  echo "❌ Cache hit ratio too low: ${CACHE_HIT_RATIO}% (threshold: 85%)"
+  exit 1
+fi
+echo "✅ Cache performance OK: ${CACHE_HIT_RATIO}%"
+
+# Failed jobs gate
+echo "⚙️ Checking Queue Health..."
+FAILED_JOBS=$(php artisan dev:queue:analysis --format=json | jq -r '.data.failed_jobs.total_failed // 0')
+
+if [ "$FAILED_JOBS" -gt 10 ]; then
+  echo "❌ Too many failed jobs: $FAILED_JOBS (threshold: 10)"
+  exit 1
+fi
+echo "✅ Queue health OK: $FAILED_JOBS failed jobs"
+
+echo "🎉 All performance gates passed!"
+```
+
+### Daily Performance Health Check
+
+```bash
+#!/bin/bash
+# daily-health-check.sh - Daily performance monitoring
+
+DATE=$(date +%Y-%m-%d)
+REPORT_DIR="storage/reports/$DATE"
+mkdir -p "$REPORT_DIR"
+
+echo "📊 Daily Performance Health Check - $DATE"
+
+# Memory analysis
+echo "🧠 Memory Analysis"
+php artisan dev:performance:memory --detailed > "$REPORT_DIR/memory.txt"
+php artisan dev:performance:memory --format=json > "$REPORT_DIR/memory.json"
+
+# Slow queries
+echo "📊 Slow Query Analysis"
+php artisan dev:performance:slow-queries --threshold=1000 --duplicates > "$REPORT_DIR/slow-queries.txt"
+php artisan dev:performance:slow-queries --format=json > "$REPORT_DIR/slow-queries.json"
+
+# Cache analysis
+echo "💾 Cache Performance"
+php artisan dev:cache:analysis --detailed --recommendations > "$REPORT_DIR/cache.txt"
+php artisan dev:cache:analysis --format=json > "$REPORT_DIR/cache.json"
+
+# Queue analysis
+echo "⚙️ Queue Health"
+php artisan dev:queue:analysis --failed-jobs > "$REPORT_DIR/queue.txt"
+php artisan dev:queue:analysis --format=json > "$REPORT_DIR/queue.json"
+
+# Generate summary
+echo "📈 Performance Summary for $DATE" > "$REPORT_DIR/summary.txt"
+echo "====================================" >> "$REPORT_DIR/summary.txt"
+
+MEMORY_USAGE=$(php artisan dev:performance:memory --format=json | jq -r '.data.memory.usage_percentage // "N/A"')
+SLOW_QUERIES=$(php artisan dev:performance:slow-queries --format=json | jq -r '.data.slow_queries.count // 0')
+CACHE_HIT=$(php artisan dev:cache:analysis --format=json | jq -r '.data.cache.hit_ratio // "N/A"')
+FAILED_JOBS=$(php artisan dev:queue:analysis --format=json | jq -r '.data.failed_jobs.total_failed // 0')
+
+echo "Memory Usage: ${MEMORY_USAGE}%" >> "$REPORT_DIR/summary.txt"
+echo "Slow Queries: $SLOW_QUERIES" >> "$REPORT_DIR/summary.txt"
+echo "Cache Hit Ratio: ${CACHE_HIT}%" >> "$REPORT_DIR/summary.txt"
+echo "Failed Jobs: $FAILED_JOBS" >> "$REPORT_DIR/summary.txt"
+
+echo "📁 Report saved to $REPORT_DIR"
 ```
 
 ## 🏗️ Architecture Documentation

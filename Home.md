@@ -2,7 +2,7 @@
 
 ## 🔍 Swiss-army artisan CLI for Laravel
 
-Welcome to the comprehensive documentation for Laravel Devtoolbox
+Welcome to the comprehensive documentation for Laravel Devtoolbox.
 
 A powerful Laravel package that provides comprehensive artisan commands to scan, inspect, debug, and explore every aspect of your Laravel application from the command line.
 
@@ -50,9 +50,9 @@ Organized by functionality
 For power users and complex scenarios
 
 • [📊 Export & Automation](Export-Automation) - Export formats and CI/CD integration
+• [⚡ Performance Monitoring](Performance-Monitoring) - Performance analysis and optimization
 • [🔧 Advanced Usage](Advanced-Usage) - Advanced patterns and techniques
 • [🐛 Troubleshooting](Troubleshooting) - Common issues and solutions
-• [⚡ Performance Tips](Performance-Tips) - Optimization and best practices
 
 ## 🎓 Learning Paths
 
@@ -75,8 +75,8 @@ Ready to dive deeper?
 Become a Laravel Devtoolbox expert
 
 1. [📊 Export & Automation](Export-Automation) - Automate with CI/CD
-2. [🔧 Advanced Usage](Advanced-Usage) - Complex analysis patterns
-3. [⚡ Performance Tips](Performance-Tips) - Optimize usage
+2. [⚡ Performance Monitoring](Performance-Monitoring) - Performance analysis and optimization
+3. [🔧 Advanced Usage](Advanced-Usage) - Complex analysis patterns
 4. [🐛 Troubleshooting](Troubleshooting) - Handle complex scenarios
 
 ## 🔍 Quick Reference
@@ -103,7 +103,7 @@ Become a Laravel Devtoolbox expert
 
 ### 🎯 Development Workflow
 • Code reviews and quality gates → [Export & Automation](Export-Automation)
-• Performance analysis → [Database Commands](Database-Commands)
+• Performance analysis → [Performance Monitoring](Performance-Monitoring)
 • Security auditing → [Security Commands](Security-Commands)
 
 ### ⚡ Advanced Integration
@@ -119,7 +119,7 @@ Become a Laravel Devtoolbox expert
 • 🐛 Issues - Report bugs and request features on the main repository
 • 💬 Discussions - Join the community discussions for questions and tips
 
-### 🚀 Ready to get started?
+## 🚀 Ready to get started?
 
 [📖 Start with the Getting Started Guide](Getting-Started) or explore our [💡 Examples Collection](Examples)
 

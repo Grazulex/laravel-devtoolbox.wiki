@@ -4,6 +4,54 @@ This directory contains sample outputs from Laravel Devtoolbox commands in vario
 
 ## Available Samples
 
+### Performance Monitoring (NEW v1.5!)
+
+#### `memory-analysis.json`
+**Command:** `php artisan dev:performance:memory --format=json`  
+**Description:** Memory usage analysis with optimization recommendations
+
+**Key Features:**
+- Current and peak memory usage metrics
+- Memory efficiency analysis
+- PHP configuration insights
+- Performance recommendations
+- Route-specific memory profiling support
+
+#### `slow-queries-analysis.json`
+**Command:** `php artisan dev:performance:slow-queries --format=json`  
+**Description:** Slow query detection with N+1 problem identification
+
+**Key Features:**
+- Slow query identification with execution times
+- N+1 query problem detection
+- Query pattern analysis
+- Performance optimization suggestions
+- Location tracking for queries
+
+#### `cache-analysis.json`
+**Command:** `php artisan dev:cache:analysis --format=json`  
+**Description:** Cache performance and configuration analysis
+
+**Key Features:**
+- Multi-driver cache analysis
+- Hit ratio and performance metrics
+- Cache tag usage statistics
+- Configuration recommendations
+- Memory usage tracking
+
+#### `queue-analysis.json`
+**Command:** `php artisan dev:queue:analysis --format=json`  
+**Description:** Queue health and failed job analysis
+
+**Key Features:**
+- Queue configuration analysis
+- Failed job pattern detection
+- Performance metrics tracking
+- Exception pattern analysis
+- Optimization recommendations
+
+### Model Analysis
+
 ### `models.json`
 **Command:** `php artisan dev:models --format=json`  
 **Description:** Complete model analysis with relationships, attributes, and metadata

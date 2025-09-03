@@ -27,7 +27,7 @@ Complete documentation index for Laravel Devtoolbox wiki.
 
 ### Advanced Topics
 - [📊 Export & Automation](Export-Automation) - Export formats and CI/CD integration
-- [⚡ Performance Tips](Performance-Tips) - Optimization and best practices
+- [⚡ Performance Monitoring](Performance-Monitoring) - Performance analysis and optimization
 - [🐛 Troubleshooting](Troubleshooting) - Common issues and solutions
 
 ## 📚 Documentation Categories
@@ -62,14 +62,14 @@ Organized by functionality:
 
 #### Security & Quality
 - **[🔒 Security Commands](Security-Commands)** - Security auditing
-- **[⚡ Performance Tips](Performance-Tips)** - Performance optimization
+- **[⚡ Performance Monitoring](Performance-Monitoring)** - Performance analysis and monitoring
 - **[🐛 Troubleshooting](Troubleshooting)** - Problem solving
 
 ### 🎨 Specialized Topics
 For specific use cases and advanced scenarios:
 
 1. **[📊 Export & Automation](Export-Automation)** - CI/CD and automation
-2. **[⚡ Performance Tips](Performance-Tips)** - Optimization strategies
+2. **[⚡ Performance Monitoring](Performance-Monitoring)** - Performance analysis and optimization
 3. **[🔧 Advanced Usage](Advanced-Usage)** - Power user features
 4. **[🐛 Troubleshooting](Troubleshooting)** - Common issues and solutions
 
@@ -98,6 +98,7 @@ For specific use cases and advanced scenarios:
 #### Database & Performance
 - [🗄️ Database Commands](Database-Commands) - `dev:db:column-usage`, `dev:sql:trace`, `dev:sql:duplicates`
 - [📋 Commands Reference](Commands-Reference#database-commands) - Detailed database command reference
+- [⚡ Performance Monitoring](Performance-Monitoring) - `dev:performance:memory`, `dev:performance:slow-queries`, `dev:cache:analysis`, `dev:queue:analysis`
 
 #### Security & Environment
 - [🔒 Security Commands](Security-Commands) - `dev:security:unprotected-routes`, `dev:env:diff`
@@ -208,6 +209,7 @@ For specific use cases and advanced scenarios:
 - [📊 Output Formats](Output-Formats)
 - [📋 Commands Reference](Commands-Reference)
 - [💡 Examples](Examples)
+- [⚡ Performance Monitoring](Performance-Monitoring)
 - [📋 Complete Index](Complete-Index)
 
 ### Coming Soon 🚧
@@ -220,7 +222,6 @@ For specific use cases and advanced scenarios:
 - [📦 Service Commands](Service-Commands)
 - [🔧 Advanced Usage](Advanced-Usage)
 - [📊 Export & Automation](Export-Automation)
-- [⚡ Performance Tips](Performance-Tips)
 - [🐛 Troubleshooting](Troubleshooting)
 
 ---

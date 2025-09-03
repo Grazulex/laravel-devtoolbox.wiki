@@ -46,6 +46,14 @@ Commands for analyzing service containers and providers:
 - **`dev:container:bindings`** - Detailed container analysis
 - **`dev:providers:timeline`** - Service provider performance analysis
 
+### ⚡ Performance Monitoring
+Commands for real-time performance analysis and optimization:
+
+- **`dev:performance:memory`** - Analyze memory usage patterns
+- **`dev:performance:slow-queries`** - Detect slow database queries
+- **`dev:cache:analysis`** - Cache configuration and performance analysis
+- **`dev:queue:analysis`** - Queue performance and failed job analysis
+
 ### 🔧 System Analysis
 Commands for system-level analysis and monitoring:
 

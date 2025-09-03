@@ -1,0 +1,124 @@
+{
+    "meta": {
+        "command": "dev:performance:slow-queries",
+        "version": "1.5.0",
+        "timestamp": "2024-09-03T14:32:00Z",
+        "execution_time": "1.82s",
+        "options": {
+            "threshold": 500,
+            "duplicates": true,
+            "limit": 10
+        }
+    },
+    "data": {
+        "summary": {
+            "total_queries": 25,
+            "slow_queries": {
+                "count": 3,
+                "status": "Warning"
+            },
+            "duplicate_queries": {
+                "count": 8,
+                "status": "Possible N+1"
+            }
+        },
+        "slow_queries": [
+            {
+                "id": 1,
+                "execution_time": "1250ms",
+                "query": "SELECT * FROM users WHERE status = ? ORDER BY created_at DESC",
+                "bindings": [
+                    "active"
+                ],
+                "location": {
+                    "file": "app/Http/Controllers/UserController.php",
+                    "line": 45,
+                    "method": "index"
+                },
+                "route": "users.index",
+                "severity": "high"
+            },
+            {
+                "id": 2,
+                "execution_time": "1100ms",
+                "query": "SELECT posts.*, users.name FROM posts JOIN users ON posts.user_id = users.id WHERE posts.published = ? ORDER BY posts.created_at DESC",
+                "bindings": [
+                    true
+                ],
+                "location": {
+                    "file": "app/Http/Controllers/PostController.php",
+                    "line": 28,
+                    "method": "index"
+                },
+                "route": "posts.index",
+                "severity": "high"
+            },
+            {
+                "id": 3,
+                "execution_time": "750ms",
+                "query": "SELECT * FROM orders WHERE user_id = ? AND status IN (?, ?, ?) ORDER BY created_at DESC LIMIT ?",
+                "bindings": [
+                    123,
+                    "pending",
+                    "processing",
+                    "completed",
+                    50
+                ],
+                "location": {
+                    "file": "app/Models/User.php",
+                    "line": 67,
+                    "method": "orders"
+                },
+                "route": "dashboard",
+                "severity": "medium"
+            }
+        ],
+        "duplicate_queries": [
+            {
+                "query_hash": "sha256:abc123...",
+                "query_pattern": "SELECT * FROM users WHERE id = ?",
+                "execution_count": 15,
+                "total_time": "450ms",
+                "avg_time": "30ms",
+                "locations": [
+                    {
+                        "file": "app/Http/Controllers/PostController.php",
+                        "line": 34,
+                        "count": 10
+                    },
+                    {
+                        "file": "app/Http/Controllers/CommentController.php",
+                        "line": 22,
+                        "count": 5
+                    }
+                ],
+                "n_plus_one_probability": "high",
+                "recommendation": "Consider eager loading with ->with(['user'])"
+            }
+        ],
+        "recommendations": [
+            {
+                "type": "indexing",
+                "message": "Add index on users.status for better performance",
+                "query_id": 1,
+                "sql": "CREATE INDEX idx_users_status ON users(status)"
+            },
+            {
+                "type": "eager_loading",
+                "message": "Use eager loading to prevent N+1 queries in PostController",
+                "suggestion": "Post::with('user')->where('published', true)->get()"
+            },
+            {
+                "type": "query_optimization",
+                "message": "Consider pagination for large result sets",
+                "query_id": 2
+            }
+        ]
+    },
+    "summary": {
+        "status": "needs_attention",
+        "issues_found": 3,
+        "performance_impact": "medium",
+        "optimization_potential": "high"
+    }
+}

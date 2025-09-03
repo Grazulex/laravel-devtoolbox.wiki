@@ -1,0 +1,54 @@
+{
+    "meta": {
+        "command": "dev:performance:memory",
+        "version": "1.5.0",
+        "timestamp": "2024-09-03T14:30:00Z",
+        "execution_time": "0.25s"
+    },
+    "data": {
+        "memory": {
+            "current_usage": "26.3 MB",
+            "current_usage_bytes": 27577344,
+            "peak_usage": "26.35 MB",
+            "peak_usage_bytes": 27629568,
+            "memory_limit": "512M",
+            "memory_limit_bytes": 536870912,
+            "usage_percentage": "5.1%",
+            "status": "Good",
+            "real_usage": "14.2 MB",
+            "real_usage_bytes": 14884864,
+            "real_peak_usage": "14.25 MB",
+            "real_peak_usage_bytes": 14936576
+        },
+        "recommendations": [
+            {
+                "type": "optimization",
+                "message": "Enable OPcache for better performance",
+                "priority": "medium"
+            },
+            {
+                "type": "configuration",
+                "message": "Consider increasing memory_limit for heavy operations",
+                "priority": "low"
+            },
+            {
+                "type": "monitoring",
+                "message": "Current memory usage is healthy and within acceptable limits",
+                "priority": "info"
+            }
+        ],
+        "php_config": {
+            "memory_limit": "512M",
+            "max_execution_time": "30",
+            "opcache_enabled": false,
+            "xdebug_enabled": false
+        },
+        "route_specific": null
+    },
+    "summary": {
+        "status": "healthy",
+        "issues_found": 0,
+        "recommendations_count": 3,
+        "memory_efficiency": "excellent"
+    }
+}

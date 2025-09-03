@@ -1,0 +1,107 @@
+{
+    "meta": {
+        "command": "dev:cache:analysis",
+        "version": "1.5.0",
+        "timestamp": "2024-09-03T14:35:00Z",
+        "execution_time": "0.45s",
+        "options": {
+            "detailed": true,
+            "recommendations": true
+        }
+    },
+    "data": {
+        "configuration": {
+            "default_driver": "redis",
+            "default_driver_status": "Excellent",
+            "available_stores": [
+                "redis",
+                "file",
+                "database"
+            ],
+            "prefix": "laravel_cache",
+            "serialization": "php"
+        },
+        "drivers": {
+            "redis": {
+                "status": "active",
+                "connection": {
+                    "host": "127.0.0.1",
+                    "port": 6379,
+                    "database": 0
+                },
+                "metrics": {
+                    "memory_usage": "45.2 MB",
+                    "memory_usage_bytes": 47415296,
+                    "hit_ratio": "87.3%",
+                    "miss_ratio": "12.7%",
+                    "key_count": 1247,
+                    "expired_keys": 23,
+                    "evicted_keys": 0
+                },
+                "performance": {
+                    "avg_get_time": "0.8ms",
+                    "avg_set_time": "1.2ms",
+                    "connections": {
+                        "current": 3,
+                        "max": 100
+                    }
+                }
+            },
+            "file": {
+                "status": "configured",
+                "path": "/path/to/storage/framework/cache/data",
+                "disk_usage": "12.8 MB",
+                "file_count": 156,
+                "performance": {
+                    "avg_get_time": "2.4ms",
+                    "avg_set_time": "3.1ms"
+                }
+            }
+        },
+        "cache_tags": {
+            "supported": true,
+            "active_tags": [
+                "users",
+                "posts",
+                "settings",
+                "permissions"
+            ],
+            "tag_usage": {
+                "users": 234,
+                "posts": 567,
+                "settings": 12,
+                "permissions": 89
+            }
+        },
+        "recommendations": [
+            {
+                "type": "performance",
+                "message": "Cache hit ratio is good (>85%)",
+                "priority": "info"
+            },
+            {
+                "type": "optimization",
+                "message": "Consider implementing cache warming for critical data",
+                "priority": "medium",
+                "suggestion": "Create scheduled job to warm frequently accessed cache keys"
+            },
+            {
+                "type": "monitoring",
+                "message": "Monitor Redis memory usage as it approaches 50MB",
+                "priority": "low"
+            },
+            {
+                "type": "configuration",
+                "message": "Enable Redis persistence for production environments",
+                "priority": "high"
+            }
+        ]
+    },
+    "summary": {
+        "status": "good",
+        "overall_performance": "excellent",
+        "hit_ratio": "87.3%",
+        "issues_found": 0,
+        "optimization_suggestions": 3
+    }
+}

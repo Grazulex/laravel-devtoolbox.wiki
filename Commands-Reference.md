@@ -674,6 +674,125 @@ php artisan dev:routes:unused --format=count
 php artisan dev:models --format=count
 ```
 
+## ⚡ Performance Monitoring Commands
+
+### `dev:performance:memory`
+
+Analyze memory usage patterns and provide optimization recommendations.
+
+```bash
+php artisan dev:performance:memory [--detailed] [--route=ROUTE] [--format=FORMAT] [--output=FILE]
+```
+
+**Options:**
+- `--detailed` - Get detailed memory breakdown
+- `--route=ROUTE` - Analyze memory for a specific route
+- `--format=FORMAT` - Output format (array, json, count)
+- `--output=FILE` - Save output to file
+
+**Examples:**
+```bash
+# Basic memory analysis
+php artisan dev:performance:memory
+
+# Detailed memory breakdown
+php artisan dev:performance:memory --detailed
+
+# Analyze specific route
+php artisan dev:performance:memory --route=dashboard
+
+# Export to JSON
+php artisan dev:performance:memory --format=json --output=memory-analysis.json
+```
+
+### `dev:performance:slow-queries`
+
+Find and analyze slow database queries with N+1 detection.
+
+```bash
+php artisan dev:performance:slow-queries [--threshold=MS] [--duplicates] [--route=ROUTE] [--limit=NUM] [--format=FORMAT] [--output=FILE]
+```
+
+**Options:**
+- `--threshold=MS` - Slow query threshold in milliseconds (default: 1000)
+- `--duplicates` - Include duplicate query detection (N+1 problems)
+- `--route=ROUTE` - Analyze queries for specific route
+- `--limit=NUM` - Limit number of results
+- `--format=FORMAT` - Output format (array, json, count)
+- `--output=FILE` - Save output to file
+
+**Examples:**
+```bash
+# Find queries slower than 1000ms
+php artisan dev:performance:slow-queries
+
+# Custom threshold (500ms)
+php artisan dev:performance:slow-queries --threshold=500
+
+# Include N+1 detection
+php artisan dev:performance:slow-queries --duplicates
+
+# Analyze specific route
+php artisan dev:performance:slow-queries --route=users.index
+```
+
+### `dev:cache:analysis`
+
+Analyze cache configuration and performance metrics.
+
+```bash
+php artisan dev:cache:analysis [--drivers=DRIVERS] [--detailed] [--recommendations] [--format=FORMAT] [--output=FILE]
+```
+
+**Options:**
+- `--drivers=DRIVERS` - Specific cache drivers to analyze (comma-separated)
+- `--detailed` - Detailed analysis with metrics
+- `--recommendations` - Include performance recommendations
+- `--format=FORMAT` - Output format (array, json, count)
+- `--output=FILE` - Save output to file
+
+**Examples:**
+```bash
+# Analyze all cache drivers
+php artisan dev:cache:analysis
+
+# Analyze specific drivers
+php artisan dev:cache:analysis --drivers=redis,file
+
+# Detailed analysis with recommendations
+php artisan dev:cache:analysis --detailed --recommendations
+```
+
+### `dev:queue:analysis`
+
+Analyze queue configuration, failed jobs, and performance patterns.
+
+```bash
+php artisan dev:queue:analysis [--failed-jobs] [--slow-jobs] [--queue=NAME] [--format=FORMAT] [--output=FILE]
+```
+
+**Options:**
+- `--failed-jobs` - Focus on failed job analysis
+- `--slow-jobs` - Analyze slow job patterns
+- `--queue=NAME` - Analyze specific queue
+- `--format=FORMAT` - Output format (array, json, count)
+- `--output=FILE` - Save output to file
+
+**Examples:**
+```bash
+# Analyze queue configuration and status
+php artisan dev:queue:analysis
+
+# Focus on failed jobs
+php artisan dev:queue:analysis --failed-jobs
+
+# Analyze slow jobs
+php artisan dev:queue:analysis --slow-jobs
+
+# Analyze specific queue
+php artisan dev:queue:analysis --queue=emails
+```
+
 ## 🚀 Next Steps
 
 - [💡 Examples](Examples) - Practical usage examples
