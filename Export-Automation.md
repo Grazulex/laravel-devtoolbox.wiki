@@ -1145,7 +1145,6 @@ echo \"✅ Regression detection complete\"
 
 Ready to implement automation in your workflow? Check out:
 
-- [🔧 Advanced Usage](Advanced-Usage) - Advanced patterns and techniques
-- [⚡ Performance Tips](Performance-Tips) - Optimization strategies
+- [⚡ Performance Tips](Performance-Monitoring) - Optimization strategies
 - [💡 Examples](Examples) - More practical examples
 - [🐛 Troubleshooting](Troubleshooting) - Common issues and solutions

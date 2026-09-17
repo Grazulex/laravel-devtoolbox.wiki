@@ -728,7 +728,6 @@ echo \"📁 Quality report generated: $REPORT_DIR/\"
 
 Ready to implement these examples in your workflow? Check out:
 
-- [🔧 Advanced Usage](Advanced-Usage) - Advanced patterns and techniques
-- [📊 Export & Automation](Export-Automation) - CI/CD integration details
+- [📊 Export & Automation](Export-Automation) - Export formats, scheduled reports and CI automation
 - [📋 Commands Reference](Commands-Reference) - Complete command documentation
-- [⚡ Performance Tips](Performance-Tips) - Optimization strategies
+- [⚡ Performance Tips](Performance-Monitoring) - Optimization strategies

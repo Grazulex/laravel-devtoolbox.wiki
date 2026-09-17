@@ -206,8 +206,7 @@ Now that you have Laravel Devtoolbox installed and running:
 
 1. **Explore Commands** - Check out the [Commands Reference](Commands-Reference) for detailed documentation
 2. **Try Examples** - Review the [Examples Collection](Examples) for practical use cases
-3. **Learn Advanced Features** - Dive into [Advanced Usage](Advanced-Usage) for power user features
-4. **Set Up Automation** - Configure [Export & Automation](Export-Automation) for CI/CD integration
+3. **Learn Advanced Features** - Dive into [Export & Automation](Export-Automation) for power user features
 
 ## 💡 Pro Tips
 

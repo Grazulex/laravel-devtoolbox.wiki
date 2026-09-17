@@ -473,4 +473,4 @@ Ensure all configured paths exist and are readable by the PHP process.
 - [📖 Getting Started](Getting-Started) - Learn basic usage
 - [📋 Commands Reference](Commands-Reference) - Explore all commands
 - [📊 Output Formats](Output-Formats) - Learn about export options
-- [🔧 Advanced Usage](Advanced-Usage) - Advanced patterns and techniques
+- [📊 Export & Automation](Export-Automation) - Export formats, scheduled reports and CI automation

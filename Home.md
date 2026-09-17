@@ -41,19 +41,18 @@ Essential guides for mastering Laravel Devtoolbox
 ### 🔧 Command Categories
 Organized by functionality
 
-• [🔍 Scanning Commands](Scanning-Commands) - Application analysis and scanning  
-• [🧠 Model Commands](Model-Commands) - Eloquent model analysis  
-• [🛣️ Route Commands](Route-Commands) - Route inspection and analysis  
-• [🗄️ Database Commands](Database-Commands) - Database and SQL analysis  
-• [🔒 Security Commands](Security-Commands) - Security scanning and auditing  
-• [📦 Service Commands](Service-Commands) - Service container analysis
+• [🔍 Scanning Commands](Commands-Reference#-general-commands) - Application analysis and scanning  
+• [🧠 Model Commands](Commands-Reference#-model-commands) - Eloquent model analysis  
+• [🛣️ Route Commands](Commands-Reference#-route-commands) - Route inspection and analysis  
+• [🗄️ Database Commands](Commands-Reference#-database-commands) - Database and SQL analysis  
+• [🔒 Security Commands](Commands-Reference#-security-commands) - Security scanning and auditing  
+• [📦 Service Commands](Commands-Reference#-service-commands) - Service container analysis
 
 ### 🎨 Advanced Features
 For power users and complex scenarios
 
 • [📊 Export & Automation](Export-Automation) - Export formats and CI/CD integration  
 • [⚡ Performance Monitoring](Performance-Monitoring) - Performance analysis and optimization  
-• [🔧 Advanced Usage](Advanced-Usage) - Advanced patterns and techniques  
 • [🐛 Troubleshooting](Troubleshooting) - Common issues and solutions
 
 ## 🎓 Learning Paths
@@ -71,14 +70,13 @@ Ready to dive deeper?
 1. [📋 Commands Reference](Commands-Reference) - Master all commands  
 2. [📊 Output Formats](Output-Formats) - Use different export formats  
 3. [🔧 Configuration](Configuration) - Customize behavior  
-4. [🔍 Scanning Commands](Scanning-Commands) - Advanced scanning techniques
+4. [🔍 Scanning Commands](Commands-Reference#-general-commands) - Advanced scanning techniques
 
 ### 🚀 Advanced Path
 Become a Laravel Devtoolbox expert
 
 1. [📊 Export & Automation](Export-Automation) - Automate with CI/CD  
 2. [⚡ Performance Monitoring](Performance-Monitoring) - Performance analysis and optimization  
-3. [🔧 Advanced Usage](Advanced-Usage) - Complex analysis patterns  
 4. [🐛 Troubleshooting](Troubleshooting) - Handle complex scenarios
 
 ## 🔍 Quick Reference
@@ -91,28 +89,26 @@ Become a Laravel Devtoolbox expert
 | Config | [Configuration](Configuration) | Configuration options |
 | Export | [Output Formats](Output-Formats) | Export formats and options |
 | MCP | [MCP Server](MCP-Server) | AI agent tools (Claude Code, Cursor, ...) |
-| Models | [Model Commands](Model-Commands) | Model analysis commands |
-| Routes | [Route Commands](Route-Commands) | Route inspection commands |
-| Database | [Database Commands](Database-Commands) | Database analysis commands |
-| Security | [Security Commands](Security-Commands) | Security scanning commands |
-| Advanced | [Advanced Usage](Advanced-Usage) | Advanced patterns |
+| Models | [Model Commands](Commands-Reference#-model-commands) | Model analysis commands |
+| Routes | [Route Commands](Commands-Reference#-route-commands) | Route inspection commands |
+| Database | [Database Commands](Commands-Reference#-database-commands) | Database analysis commands |
+| Security | [Security Commands](Commands-Reference#-security-commands) | Security scanning commands |
+| Automation | [Export & Automation](Export-Automation) | Reports, exports and CI pipelines |
 
 ## 💡 Popular Use Cases
 
 ### 🔥 Most Common
 • Application health checks → [Getting Started](Getting-Started)  
-• Model relationship analysis → [Model Commands](Model-Commands)  
-• Route inspection and cleanup → [Route Commands](Route-Commands)
+• Model relationship analysis → [Model Commands](Commands-Reference#-model-commands)  
+• Route inspection and cleanup → [Route Commands](Commands-Reference#-route-commands)
 
 ### 🎯 Development Workflow
 • Code reviews and quality gates → [Export & Automation](Export-Automation)  
 • Performance analysis → [Performance Monitoring](Performance-Monitoring)  
-• Security auditing → [Security Commands](Security-Commands)
+• Security auditing → [Security Commands](Commands-Reference#-security-commands)
 
 ### ⚡ Advanced Integration
-• CI/CD quality gates → [Export & Automation](Export-Automation)  
 • Documentation generation → [Output Formats](Output-Formats)  
-• Large-scale application analysis → [Advanced Usage](Advanced-Usage)
 
 ## 🤝 Community & Support
 

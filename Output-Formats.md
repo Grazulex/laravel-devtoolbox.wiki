@@ -424,6 +424,5 @@ Use streaming JSON parsers for very large outputs, or process data in chunks.
 ## 🚀 Next Steps
 
 - [📋 Commands Reference](Commands-Reference) - Learn about all available commands
-- [🔧 Advanced Usage](Advanced-Usage) - Advanced patterns and techniques
-- [📊 Export & Automation](Export-Automation) - CI/CD integration and automation
+- [📊 Export & Automation](Export-Automation) - Export formats, scheduled reports and CI automation
 - [💡 Examples](Examples) - Practical usage examples

@@ -15,16 +15,16 @@ Complete documentation index for Laravel Devtoolbox wiki.
 - [📋 Commands Reference](Commands-Reference) - Complete command documentation
 - [📊 Output Formats](Output-Formats) - Available export formats and options
 - [💡 Examples](Examples) - Practical usage examples and workflows
-- [🔧 Advanced Usage](Advanced-Usage) - Advanced patterns and techniques
+- [📊 Export & Automation](Export-Automation) - Export formats, scheduled reports and CI automation
 
 ### Command Categories
 - [🎓 Commands Overview](Commands-Overview) - Introduction to all available commands
-- [🔍 Scanning Commands](Scanning-Commands) - Application analysis and scanning
-- [🧠 Model Commands](Model-Commands) - Eloquent model analysis
-- [🛣️ Route Commands](Route-Commands) - Route inspection and analysis
-- [🗄️ Database Commands](Database-Commands) - Database and SQL analysis
-- [🔒 Security Commands](Security-Commands) - Security scanning and auditing
-- [📦 Service Commands](Service-Commands) - Service container analysis
+- [🔍 Scanning Commands](Commands-Reference#-general-commands) - Application analysis and scanning
+- [🧠 Model Commands](Commands-Reference#-model-commands) - Eloquent model analysis
+- [🛣️ Route Commands](Commands-Reference#-route-commands) - Route inspection and analysis
+- [🗄️ Database Commands](Commands-Reference#-database-commands) - Database and SQL analysis
+- [🔒 Security Commands](Commands-Reference#-security-commands) - Security scanning and auditing
+- [📦 Service Commands](Commands-Reference#-service-commands) - Service container analysis
 
 ### Advanced Topics
 - [📊 Export & Automation](Export-Automation) - Export formats and CI/CD integration
@@ -48,21 +48,20 @@ Essential guides for using Laravel Devtoolbox effectively:
 1. **[📋 Commands Reference](Commands-Reference)** - Complete command documentation
 2. **[⚙️ Configuration](Configuration)** - Configuration options
 3. **[📊 Output Formats](Output-Formats)** - Export formats and data structures
-4. **[🔧 Advanced Usage](Advanced-Usage)** - Advanced patterns
-5. **[📊 Export & Automation](Export-Automation)** - CI/CD integration
+4. **[📊 Export & Automation](Export-Automation)** - Advanced patterns
 
 ### 🔧 Command Categories
 Organized by functionality:
 
 #### Analysis Commands
-- **[🔍 Scanning Commands](Scanning-Commands)** - General application scanning
-- **[🧠 Model Commands](Model-Commands)** - Eloquent model analysis
-- **[🛣️ Route Commands](Route-Commands)** - Route inspection
-- **[🗄️ Database Commands](Database-Commands)** - Database analysis
-- **[📦 Service Commands](Service-Commands)** - Service container analysis
+- **[🔍 Scanning Commands](Commands-Reference#-general-commands)** - General application scanning
+- **[🧠 Model Commands](Commands-Reference#-model-commands)** - Eloquent model analysis
+- **[🛣️ Route Commands](Commands-Reference#-route-commands)** - Route inspection
+- **[🗄️ Database Commands](Commands-Reference#-database-commands)** - Database analysis
+- **[📦 Service Commands](Commands-Reference#-service-commands)** - Service container analysis
 
 #### Security & Quality
-- **[🔒 Security Commands](Security-Commands)** - Security auditing
+- **[🔒 Security Commands](Commands-Reference#-security-commands)** - Security auditing
 - **[⚡ Performance Monitoring](Performance-Monitoring)** - Performance analysis and monitoring
 - **[🐛 Troubleshooting](Troubleshooting)** - Problem solving
 
@@ -70,9 +69,6 @@ Organized by functionality:
 For specific use cases and advanced scenarios:
 
 1. **[📊 Export & Automation](Export-Automation)** - CI/CD and automation
-2. **[⚡ Performance Monitoring](Performance-Monitoring)** - Performance analysis and optimization
-3. **[🔧 Advanced Usage](Advanced-Usage)** - Power user features
-4. **[🐛 Troubleshooting](Troubleshooting)** - Common issues and solutions
 
 ## 🔍 Quick Reference by Topic
 
@@ -86,28 +82,28 @@ For specific use cases and advanced scenarios:
 
 #### General & Overview
 - [📋 Commands Reference](Commands-Reference#general-commands) - `dev:scan`, `dev:about+`
-- [🔍 Scanning Commands](Scanning-Commands) - Application-wide analysis
+- [🔍 Scanning Commands](Commands-Reference#-general-commands) - Application-wide analysis
 - [🎓 Commands Overview](Commands-Overview) - Introduction to all commands
 
 #### Models & Relationships
-- [🧠 Model Commands](Model-Commands) - `dev:models`, `dev:model:where-used`, `dev:model:graph`
+- [🧠 Model Commands](Commands-Reference#-model-commands) - `dev:models`, `dev:model:where-used`, `dev:model:graph`
 - [📋 Commands Reference](Commands-Reference#model-commands) - Detailed model command reference
 
 #### Routes & Controllers
-- [🛣️ Route Commands](Route-Commands) - `dev:routes`, `dev:routes:unused`, `dev:routes:where`
+- [🛣️ Route Commands](Commands-Reference#-route-commands) - `dev:routes`, `dev:routes:unused`, `dev:routes:where`
 - [📋 Commands Reference](Commands-Reference#route-commands) - Detailed route command reference
 
 #### Database & Performance
-- [🗄️ Database Commands](Database-Commands) - `dev:db:column-usage`, `dev:sql:trace`, `dev:sql:duplicates`
+- [🗄️ Database Commands](Commands-Reference#-database-commands) - `dev:db:column-usage`, `dev:sql:trace`, `dev:sql:duplicates`
 - [📋 Commands Reference](Commands-Reference#database-commands) - Detailed database command reference
 - [⚡ Performance Monitoring](Performance-Monitoring) - `dev:performance:memory`, `dev:performance:slow-queries`, `dev:cache:analysis`, `dev:queue:analysis`
 
 #### Security & Environment
-- [🔒 Security Commands](Security-Commands) - `dev:security:unprotected-routes`, `dev:env:diff`
+- [🔒 Security Commands](Commands-Reference#-security-commands) - `dev:security:unprotected-routes`, `dev:env:diff`
 - [📋 Commands Reference](Commands-Reference#security-commands) - Detailed security command reference
 
 #### Services & Container
-- [📦 Service Commands](Service-Commands) - `dev:services`, `dev:container:bindings`, `dev:providers:timeline`
+- [📦 Service Commands](Commands-Reference#-service-commands) - `dev:services`, `dev:container:bindings`, `dev:providers:timeline`
 - [📋 Commands Reference](Commands-Reference#service-commands) - Detailed service command reference
 
 ### Output & Integration
@@ -116,8 +112,7 @@ For specific use cases and advanced scenarios:
 - [💡 Examples](Examples) - Practical usage examples and workflows
 
 ### Advanced Features
-- [🔧 Advanced Usage](Advanced-Usage) - Advanced patterns and techniques
-- [⚡ Performance Tips](Performance-Tips) - Optimization and best practices
+- [⚡ Performance Tips](Performance-Monitoring) - Optimization and best practices
 - [🐛 Troubleshooting](Troubleshooting) - Common issues and solutions
 
 ## 📊 Command Quick Reference
@@ -127,18 +122,18 @@ For specific use cases and advanced scenarios:
 |---------|------|-------------|
 | `dev:scan --all` | [Commands Reference](Commands-Reference#devscan) | Comprehensive application scan |
 | `dev:about+` | [Commands Reference](Commands-Reference#devabout) | Enhanced application overview |
-| `dev:models` | [Model Commands](Model-Commands) | List all Eloquent models |
-| `dev:routes:unused` | [Route Commands](Route-Commands) | Find unused routes |
-| `dev:sql:duplicates` | [Database Commands](Database-Commands) | Analyze N+1 problems |
-| `dev:security:unprotected-routes` | [Security Commands](Security-Commands) | Find unprotected routes |
+| `dev:models` | [Model Commands](Commands-Reference#-model-commands) | List all Eloquent models |
+| `dev:routes:unused` | [Route Commands](Commands-Reference#-route-commands) | Find unused routes |
+| `dev:sql:duplicates` | [Database Commands](Commands-Reference#-database-commands) | Analyze N+1 problems |
+| `dev:security:unprotected-routes` | [Security Commands](Commands-Reference#-security-commands) | Find unprotected routes |
 
 ### New Commands (Latest Features)
 | Command | Page | Description |
 |---------|------|-------------|
-| `dev:routes:where` | [Route Commands](Route-Commands) | Find routes by controller |
-| `dev:container:bindings` | [Service Commands](Service-Commands) | Analyze container bindings |
-| `dev:providers:timeline` | [Service Commands](Service-Commands) | Service provider performance |
-| `dev:sql:duplicates` | [Database Commands](Database-Commands) | N+1 query analysis |
+| `dev:routes:where` | [Route Commands](Commands-Reference#-route-commands) | Find routes by controller |
+| `dev:container:bindings` | [Service Commands](Commands-Reference#-service-commands) | Analyze container bindings |
+| `dev:providers:timeline` | [Service Commands](Commands-Reference#-service-commands) | Service provider performance |
+| `dev:sql:duplicates` | [Database Commands](Commands-Reference#-database-commands) | N+1 query analysis |
 | `dev:log:tail` | [Commands Reference](Commands-Reference#devlogtail) | Real-time log monitoring |
 | `dev:middlewares:where-used` | [Commands Reference](Commands-Reference#devmiddlewareswhere-used) | Find middleware usage |
 
@@ -162,12 +157,11 @@ For specific use cases and advanced scenarios:
 1. [📋 Commands Reference](Commands-Reference) - Master all commands
 2. [📊 Output Formats](Output-Formats) - Use different export formats
 3. [⚙️ Configuration](Configuration) - Customize behavior
-4. [🔍 Scanning Commands](Scanning-Commands) - Advanced scanning
+4. [🔍 Scanning Commands](Commands-Reference#-general-commands) - Advanced scanning
 
 ### 🚀 Advanced Path
-1. [🔧 Advanced Usage](Advanced-Usage) - Complex analysis patterns
-2. [📊 Export & Automation](Export-Automation) - CI/CD integration
-3. [⚡ Performance Tips](Performance-Tips) - Optimization techniques
+1. [📊 Export & Automation](Export-Automation) - Automated analysis pipelines
+3. [⚡ Performance Tips](Performance-Monitoring) - Optimization techniques
 4. [🐛 Troubleshooting](Troubleshooting) - Handle complex scenarios
 
 ## 🔗 External Links
@@ -218,13 +212,12 @@ For specific use cases and advanced scenarios:
 
 ### Coming Soon 🚧
 - [🎓 Commands Overview](Commands-Overview)
-- [🔍 Scanning Commands](Scanning-Commands)
-- [🧠 Model Commands](Model-Commands)
-- [🛣️ Route Commands](Route-Commands)
-- [🗄️ Database Commands](Database-Commands)
-- [🔒 Security Commands](Security-Commands)
-- [📦 Service Commands](Service-Commands)
-- [🔧 Advanced Usage](Advanced-Usage)
+- [🔍 Scanning Commands](Commands-Reference#-general-commands)
+- [🧠 Model Commands](Commands-Reference#-model-commands)
+- [🛣️ Route Commands](Commands-Reference#-route-commands)
+- [🗄️ Database Commands](Commands-Reference#-database-commands)
+- [🔒 Security Commands](Commands-Reference#-security-commands)
+- [📦 Service Commands](Commands-Reference#-service-commands)
 - [📊 Export & Automation](Export-Automation)
 - [🐛 Troubleshooting](Troubleshooting)
 

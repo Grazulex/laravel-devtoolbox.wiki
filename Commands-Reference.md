@@ -205,7 +205,7 @@ php artisan dev:routes:unused --format=count
 php artisan dev:routes:unused --format=json --output=unused-routes.json
 ```
 
-### `dev:routes:where` (NEW!)
+### `dev:routes:where`
 
 Find routes by controller/method (reverse lookup).
 
@@ -299,7 +299,7 @@ php artisan dev:sql:trace --route=users.store --method=POST
 php artisan dev:sql:trace --route=dashboard --format=json --output=sql-trace.json
 ```
 
-### `dev:sql:duplicates` (NEW!)
+### `dev:sql:duplicates`
 
 Analyze SQL queries for N+1 problems, duplicates, and performance issues.
 
@@ -417,7 +417,7 @@ php artisan dev:services
 php artisan dev:services --format=json --output=services.json
 ```
 
-### `dev:container:bindings` (NEW!)
+### `dev:container:bindings`
 
 Analyze container bindings, singletons, and dependency injection mappings.
 
@@ -447,7 +447,7 @@ php artisan dev:container:bindings --group-by=singleton
 php artisan dev:container:bindings --format=json --output=container.json
 ```
 
-### `dev:providers:timeline` (NEW!)
+### `dev:providers:timeline`
 
 Analyze service provider boot timeline and performance.
 
@@ -524,7 +524,7 @@ php artisan dev:middleware
 php artisan dev:middleware --format=json --output=middleware.json
 ```
 
-### `dev:middlewares:where-used` (NEW!)
+### `dev:middlewares:where-used`
 
 Find where specific middleware is used.
 
@@ -590,7 +590,7 @@ php artisan dev:views --format=json --output=views.json
 
 ## 📄 Logging Commands
 
-### `dev:log:tail` (NEW!)
+### `dev:log:tail`
 
 Monitor Laravel logs with real-time filtering and pattern matching.
 
@@ -802,6 +802,5 @@ php artisan dev:queue:analysis --queue=emails
 ## 🚀 Next Steps
 
 - [💡 Examples](Examples) - Practical usage examples
-- [🔧 Advanced Usage](Advanced-Usage) - Advanced patterns and techniques
-- [📊 Export & Automation](Export-Automation) - CI/CD integration
-- [⚡ Performance Tips](Performance-Tips) - Optimization and best practices
+- [📊 Export & Automation](Export-Automation) - Export formats, scheduled reports and CI automation
+- [⚡ Performance Tips](Performance-Monitoring) - Optimization and best practices

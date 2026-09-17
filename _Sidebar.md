@@ -20,25 +20,19 @@
 
 • [📋 Commands Reference](Commands-Reference)  
 • [📊 Output Formats](Output-Formats)  
-• [🔧 Advanced Usage](Advanced-Usage)  
 • [📊 Export & Automation](Export-Automation)
 
 ## 🔧 Command Categories
 
-• [🔍 Scanning Commands](Scanning-Commands)  
-• [🧠 Model Commands](Model-Commands)  
-• [🛣️ Route Commands](Route-Commands)  
-• [🗄️ Database Commands](Database-Commands)  
-• [🔒 Security Commands](Security-Commands)  
-• [📦 Service Commands](Service-Commands)
+• [🔍 Scanning Commands](Commands-Reference#-general-commands)  
+• [🧠 Model Commands](Commands-Reference#-model-commands)  
+• [🛣️ Route Commands](Commands-Reference#-route-commands)  
+• [🗄️ Database Commands](Commands-Reference#-database-commands)  
+• [🔒 Security Commands](Commands-Reference#-security-commands)  
+• [📦 Service Commands](Commands-Reference#-service-commands)
 
 ## 🎨 Specialized
 
 • [💡 Examples](Examples)  
 • [⚡ Performance Monitoring](Performance-Monitoring)  
 • [🐛 Troubleshooting](Troubleshooting)
-
-## 🛠️ Technical
-
-• [🔧 Advanced Usage](Advanced-Usage)  
-• [📊 Export & Automation](Export-Automation)

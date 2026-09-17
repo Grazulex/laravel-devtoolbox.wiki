@@ -352,13 +352,13 @@ Ready to dive deeper? Explore these detailed guides:
 - **[📋 Commands Reference](Commands-Reference)** - Complete command documentation
 - **[💡 Examples](Examples)** - Practical usage examples
 - **[📊 Output Formats](Output-Formats)** - Export formats and data processing
-- **[🔧 Advanced Usage](Advanced-Usage)** - Advanced patterns and techniques
+- **[📊 Export & Automation](Export-Automation)** - Advanced patterns and techniques
 
 Or jump directly to specific command categories:
 
-- **[🔍 Scanning Commands](Scanning-Commands)** - Application analysis
-- **[🧠 Model Commands](Model-Commands)** - Model analysis
-- **[🛣️ Route Commands](Route-Commands)** - Route inspection
-- **[🗄️ Database Commands](Database-Commands)** - Database optimization
-- **[🔒 Security Commands](Security-Commands)** - Security auditing
-- **[📦 Service Commands](Service-Commands)** - Service analysis
+- **[🔍 Scanning Commands](Commands-Reference#-general-commands)** - Application analysis
+- **[🧠 Model Commands](Commands-Reference#-model-commands)** - Model analysis
+- **[🛣️ Route Commands](Commands-Reference#-route-commands)** - Route inspection
+- **[🗄️ Database Commands](Commands-Reference#-database-commands)** - Database optimization
+- **[🔒 Security Commands](Commands-Reference#-security-commands)** - Security auditing
+- **[📦 Service Commands](Commands-Reference#-service-commands)** - Service analysis
