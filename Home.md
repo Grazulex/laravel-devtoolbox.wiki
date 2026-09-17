@@ -18,6 +18,7 @@ Laravel Devtoolbox is a comprehensive developer toolkit that revolutionizes how 
 - 🔄 **SQL Query Tracing** - Monitor and analyze database queries for specific routes
 - 📊 **Multiple Export Formats** - JSON, Markdown, Mermaid diagrams, and more
 - 🛠 **Developer Experience** - Rich console output with actionable insights
+- 🤖 **MCP Server** - Expose every scanner as a tool for AI coding agents (optional, via `laravel/mcp`)
 
 ## 🚀 Quick Navigation
 
@@ -34,7 +35,8 @@ Essential guides for mastering Laravel Devtoolbox
 • [📋 Commands Reference](Commands-Reference) - Complete command documentation  
 • [⚙️ Configuration](Configuration) - Configuration options and customization  
 • [📊 Output Formats](Output-Formats) - Available export formats and options  
-• [🔧 Installation](Installation) - Detailed installation guide
+• [🔧 Installation](Installation) - Detailed installation guide  
+• [🤖 MCP Server](MCP-Server) - Expose scanners as tools for AI coding agents
 
 ### 🔧 Command Categories
 Organized by functionality
@@ -88,6 +90,7 @@ Become a Laravel Devtoolbox expert
 | Commands | [Commands Reference](Commands-Reference) | Complete command reference |
 | Config | [Configuration](Configuration) | Configuration options |
 | Export | [Output Formats](Output-Formats) | Export formats and options |
+| MCP | [MCP Server](MCP-Server) | AI agent tools (Claude Code, Cursor, ...) |
 | Models | [Model Commands](Model-Commands) | Model analysis commands |
 | Routes | [Route Commands](Route-Commands) | Route inspection commands |
 | Database | [Database Commands](Database-Commands) | Database analysis commands |

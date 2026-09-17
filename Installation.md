@@ -7,7 +7,7 @@ Complete installation guide for Laravel Devtoolbox.
 Before installing Laravel Devtoolbox, ensure your system meets these requirements:
 
 - **PHP**: 8.3 or higher
-- **Laravel**: 11.0+ or 12.0+
+- **Laravel**: 12.x or 13.x (v1.6+; use v1.5.x for Laravel 11)
 - **Composer**: Latest version recommended
 
 ## 📦 Installation Methods
@@ -159,7 +159,7 @@ If `php artisan list dev:` shows no commands:
    ```bash
    php artisan --version
    ```
-   Ensure you're running Laravel 11.0+ or 12.0+
+   Ensure you're running Laravel 12.x or 13.x (v1.6+)
 
 2. **Clear Artisan Cache**:
    ```bash
@@ -216,7 +216,10 @@ composer show grazulex/laravel-devtoolbox
 
 | Laravel Devtoolbox | PHP Version | Laravel Version | Status |
 |-------------------|-------------|-----------------|---------|
-| 1.x              | 8.3+        | 11.x \| 12.x   | ✅ Active |
+| 1.6+              | 8.3+        | 12.x \| 13.x   | ✅ Active |
+| 1.0 - 1.5         | 8.3+        | 11.x \| 12.x   | ⚠️ Maintenance only |
+
+> Since v1.6.0 this package supports Laravel 12 and Laravel 13. Laravel 11 (end of life) is no longer supported; use v1.5.x if you are still on Laravel 11.
 
 ## 🚀 Post-Installation Steps
 
@@ -241,3 +244,4 @@ After successful installation:
 - [🎓 Commands Overview](Commands-Overview) - Explore available commands
 - [💡 Examples](Examples) - See practical examples
 - [⚙️ Configuration](Configuration) - Customize behavior
+- [🤖 MCP Server](MCP-Server) - Expose scanners as tools for AI coding agents

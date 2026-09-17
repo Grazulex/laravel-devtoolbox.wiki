@@ -9,6 +9,7 @@ Complete documentation index for Laravel Devtoolbox wiki.
 - [📖 Getting Started](Getting-Started) - Installation and basic usage guide
 - [🔧 Installation](Installation) - Detailed installation instructions
 - [⚙️ Configuration](Configuration) - Configuration options and customization
+- [🤖 MCP Server](MCP-Server) - Expose scanners as tools for AI coding agents
 
 ### Core Documentation
 - [📋 Commands Reference](Commands-Reference) - Complete command documentation
@@ -79,6 +80,7 @@ For specific use cases and advanced scenarios:
 - [🔧 Installation](Installation) - Complete installation guide
 - [⚙️ Configuration](Configuration) - Configuration options and environment setup
 - [📖 Getting Started](Getting-Started) - First steps and basic usage
+- [🤖 MCP Server](MCP-Server) - AI agent tools (Claude Code, Cursor, generic `.mcp.json`)
 
 ### Commands by Category
 
@@ -184,6 +186,8 @@ For specific use cases and advanced scenarios:
 ## 🆕 Latest Updates
 
 ### Recent Additions
+- [🤖 MCP Server](MCP-Server) - Expose every scanner as a tool for AI coding agents (v1.7.0)
+- Laravel 12/13 support, PHP 8.3+ required (v1.6.0)
 - Enhanced `dev:about+` command with performance and security analysis
 - New `dev:routes:where` command for reverse route lookup
 - Container analysis with `dev:container:bindings`

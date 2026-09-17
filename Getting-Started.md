@@ -12,7 +12,7 @@ composer require --dev grazulex/laravel-devtoolbox
 
 **Requirements:**
 - PHP 8.3+
-- Laravel 11.0+ | 12.0+
+- Laravel 12.x | 13.x (v1.6+; use v1.5.x for Laravel 11)
 
 ## 🎯 First Steps
 

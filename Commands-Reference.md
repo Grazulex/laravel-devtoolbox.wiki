@@ -75,6 +75,8 @@ php artisan dev:about+ --extended --performance --security
 php artisan dev:about+ --extended --format=json --output=about.json
 ```
 
+`dev:about+` also includes an **MCP** section reporting whether `laravel/mcp` is installed, whether the MCP server is enabled, and whether the current environment is allowed to register it. See [🤖 MCP Server](MCP-Server) for details.
+
 ---
 
 ## 🧠 Model Commands
@@ -177,6 +179,8 @@ php artisan dev:routes
 php artisan dev:routes --format=json --output=routes.json
 ```
 
+> Since v1.7.0, the underlying route scanner honours a `filter_methods` option (only include routes matching the given HTTP methods) — previously declared but ignored. It isn't exposed as a `dev:routes` CLI flag; use it via the `devtoolbox-routes` [MCP tool](MCP-Server#devtoolbox-routes) or `DevtoolboxManager::scan('routes', ['filter_methods' => ['GET', 'POST']])`.
+
 ### `dev:routes:unused`
 
 Detect potentially unused routes in your application.
@@ -262,6 +266,8 @@ php artisan dev:db:column-usage --unused-only
 # Export results
 php artisan dev:db:column-usage --format=json --output=column-usage.json
 ```
+
+> Since v1.7.0, `--unused-only` correctly returns only unused columns (tables without any unused column are omitted from the list, while the summary still covers every column). In earlier versions the option was declared but had no effect.
 
 ### `dev:sql:trace`
 

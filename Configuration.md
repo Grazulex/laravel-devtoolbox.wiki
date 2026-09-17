@@ -160,6 +160,22 @@ This creates `config/devtoolbox.php` with all available options.
 ],
 ```
 
+#### MCP Server (NEW!)
+
+When [`laravel/mcp`](https://github.com/laravel/mcp) is installed, DevToolbox registers a local MCP server (`devtoolbox`) exposing every scanner as a tool for AI coding agents. See [🤖 MCP Server](MCP-Server) for the full tool list and setup instructions.
+
+```php
+'mcp' => [
+    'enabled' => env('DEVTOOLBOX_MCP_ENABLED', true),  // Hard off switch
+    'environments' => ['local', 'testing'],            // Environments allowed to register the server
+    'max_response_bytes' => 262_144,                   // Response size cap before truncation kicks in
+],
+```
+
+- `enabled` — checked in addition to the environment list; set `DEVTOOLBOX_MCP_ENABLED=false` to disable the server outright.
+- `environments` — the list of `app()->environment()` values allowed to register the server. The server is never exposed outside this list, so staging/production stay untouched by default.
+- `max_response_bytes` — large scan results are truncated to this many bytes so they stay usable in an agent's context window; a `_truncated` key is added to any response that was cut.
+
 ## 📊 Output Configuration
 
 ### Format Options

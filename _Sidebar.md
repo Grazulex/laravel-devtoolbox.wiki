@@ -13,7 +13,8 @@
 • [📖 Getting Started](Getting-Started)  
 • [🔧 Installation](Installation)  
 • [⚙️ Configuration](Configuration)  
-• [🎓 Commands Overview](Commands-Overview)
+• [🎓 Commands Overview](Commands-Overview)  
+• [🤖 MCP Server](MCP-Server)
 
 ## 📖 Core Documentation
 
