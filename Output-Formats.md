@@ -186,6 +186,7 @@ php artisan dev:scan --all --output=/tmp/full-scan.json
 | `dev:sql:trace` | ❌ | ✅ | ❌ | ❌ | ✅ |
 | `dev:sql:duplicates` | ❌ | ✅ | ❌ | ❌ | ✅ |
 | `dev:env:diff` | ✅ | ✅ | ❌ | ❌ | ✅ |
+| `dev:config:env-calls` | ❌ | ✅ | ❌ | ❌ | ✅ |
 | `dev:log:tail` | ❌ | ✅ | ❌ | ❌ | ✅ |
 
 ## 🏗️ Data Structure

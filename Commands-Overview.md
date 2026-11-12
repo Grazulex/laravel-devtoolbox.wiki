@@ -38,6 +38,7 @@ Commands for security auditing and compliance:
 
 - **`dev:security:unprotected-routes`** - Find unprotected routes
 - **`dev:env:diff`** - Compare environment configurations
+- **`dev:config:env-calls`** - Find `env()` calls outside `config/` that return `null` once the config is cached
 
 ### 📦 Service Analysis
 Commands for analyzing service containers and providers:

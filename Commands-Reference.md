@@ -392,6 +392,38 @@ php artisan dev:env:diff --show-values
 php artisan dev:env:diff --format=json --output=env-diff.json
 ```
 
+### `dev:config:env-calls`
+
+Find `env()` calls outside the `config/` directory. Once `php artisan config:cache` has run, the `.env` file is no longer loaded and these calls return `null`: read the value in a config file (`'key' => env('KEY')`) and use `config('file.key')` in the code instead.
+
+```bash
+php artisan dev:config:env-calls [--path=PATH]* [--exclude=PATH]* [--fail-on-found] [--format=FORMAT] [--output=FILE]
+```
+
+**Options:**
+- `--path=PATH` - File or directory to scan, absolute or relative to the project root; repeatable (default: `app`, `bootstrap`, `database`, `resources`, `routes`)
+- `--exclude=PATH` - File or directory to skip; repeatable
+- `--fail-on-found` - Exit with code 1 when at least one call is found (CI gate)
+- `--format=FORMAT` - Output format (table, json)
+- `--output=FILE` - Save output to file
+
+`config/`, `bootstrap/cache`, `storage`, `vendor` and `node_modules` are always skipped. PHP files are analysed with the PHP tokenizer, so method calls such as `$this->env()` or `Foo::env()`, comments and strings are ignored; Blade templates are matched line by line. Each result lists the file, line, variable name (`key`, `null` when not a literal string) and the code line.
+
+**Examples:**
+```bash
+# Scan the default application directories
+php artisan dev:config:env-calls
+
+# Scan a custom directory, skipping a legacy folder
+php artisan dev:config:env-calls --path=src --exclude=src/Legacy
+
+# Fail the build when env() is used outside config/
+php artisan dev:config:env-calls --fail-on-found
+
+# Export results
+php artisan dev:config:env-calls --format=json --output=env-calls.json
+```
+
 ---
 
 ## 📦 Service Commands

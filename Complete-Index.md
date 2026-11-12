@@ -99,7 +99,7 @@ For specific use cases and advanced scenarios:
 - [⚡ Performance Monitoring](Performance-Monitoring) - `dev:performance:memory`, `dev:performance:slow-queries`, `dev:cache:analysis`, `dev:queue:analysis`
 
 #### Security & Environment
-- [🔒 Security Commands](Commands-Reference#-security-commands) - `dev:security:unprotected-routes`, `dev:env:diff`
+- [🔒 Security Commands](Commands-Reference#-security-commands) - `dev:security:unprotected-routes`, `dev:env:diff`, `dev:config:env-calls`
 - [📋 Commands Reference](Commands-Reference#security-commands) - Detailed security command reference
 
 #### Services & Container

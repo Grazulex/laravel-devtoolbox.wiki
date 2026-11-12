@@ -241,6 +241,16 @@ Analyze memory usage, query performance, and cache efficiency. Executes an inter
 | `include_queries` | boolean | `true` | no |
 | `include_cache` | boolean | `true` | no |
 
+### `devtoolbox-env-calls`
+Find `env()` calls outside the config directory, which return `null` once the configuration is cached. Reads source files only.
+
+| Argument | Type | Default | Required |
+|---|---|---|---|
+| `scan_paths` | array | `app`, `bootstrap`, `database`, `resources`, `routes` | no |
+| `exclude_paths` | array | `[]` | no |
+
+Paths are absolute or relative to the project root. `config/`, `bootstrap/cache`, `storage`, `vendor` and `node_modules` are always skipped. Each entry of `data.calls` gives the `file`, `line`, `key` (the variable name, or `null` when it is not a literal string) and the `code` line.
+
 ## 📤 Response format
 
 Every tool returns its result as `structuredContent` — the same JSON envelope produced by `--format=json` on the Artisan command (`metadata` + `data`).
