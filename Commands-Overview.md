@@ -37,6 +37,8 @@ Commands for database optimization and query analysis:
 Commands for security auditing and compliance:
 
 - **`dev:security:unprotected-routes`** - Find unprotected routes
+- **`dev:security:throttle`** - Find sensitive routes without rate limiting
+- **`dev:auth:audit`** - Find `can:` routes and route models with missing policies
 - **`dev:env:diff`** - Compare environment configurations
 - **`dev:config:env-calls`** - Find `env()` calls outside `config/` that return `null` once the config is cached
 

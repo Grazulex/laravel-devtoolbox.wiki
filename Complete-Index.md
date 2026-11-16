@@ -126,6 +126,8 @@ For specific use cases and advanced scenarios:
 | `dev:routes:unused` | [Route Commands](Commands-Reference#-route-commands) | Find unused routes |
 | `dev:sql:duplicates` | [Database Commands](Commands-Reference#-database-commands) | Analyze N+1 problems |
 | `dev:security:unprotected-routes` | [Security Commands](Commands-Reference#-security-commands) | Find unprotected routes |
+| `dev:security:throttle` | [Security Commands](Commands-Reference#-security-commands) | Find sensitive routes without rate limiting |
+| `dev:auth:audit` | [Security Commands](Commands-Reference#-security-commands) | Find missing policies on authorized routes |
 
 ### New Commands (Latest Features)
 | Command | Page | Description |

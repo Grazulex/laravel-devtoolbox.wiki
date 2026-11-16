@@ -363,6 +363,54 @@ php artisan dev:security:unprotected-routes --exclude-api
 php artisan dev:security:unprotected-routes --format=json --output=security-scan.json
 ```
 
+### `dev:security:throttle`
+
+Scan for sensitive routes without rate limiting. Flags login, register, password reset, verification, token and OTP routes (state-changing methods) and all `api/*` routes that have no `throttle` middleware, including throttle applied through a middleware group. Complements `dev:security:unprotected-routes`.
+
+```bash
+php artisan dev:security:throttle [--exclude=PATTERN]... [--format=FORMAT] [--output=FILE]
+```
+
+**Options:**
+- `--exclude=PATTERN` - Route patterns to exclude (repeatable)
+- `--format=FORMAT` - Output format (table, json)
+- `--output=FILE` - Save output to file
+
+The JSON result lists the routes under `data.unthrottled_routes`, each with `uri`, `methods`, `name`, `action`, `middleware`, `category` (`authentication` or `api`), `severity` and `recommendation`. The same check is available from the `security` scanner with the `check_throttle` option (off by default).
+
+**Examples:**
+```bash
+php artisan dev:security:throttle
+php artisan dev:security:throttle --exclude=webhooks --format=json --output=throttle.json
+```
+
+### `dev:auth:audit`
+
+Audit route authorization. Reads the `can:` and `Authorize` middleware of each route (including those added through middleware groups) and the Eloquent models type-hinted in route parameters, then checks them with `Gate::getPolicyFor()`.
+
+```bash
+php artisan dev:auth:audit [--exclude=PATTERN]... [--format=FORMAT] [--output=FILE]
+```
+
+**Options:**
+- `--exclude=PATTERN` - Route patterns to exclude (repeatable)
+- `--format=FORMAT` - Output format (table, json)
+- `--output=FILE` - Save output to file
+
+**Issue types:**
+- `missing_policy` - a `can:` check targets a model that has no policy
+- `nonexistent_policy` - a policy is registered for the model but its class cannot be resolved
+- `missing_ability` - the policy has no method for the `can:` ability and no gate is defined with that name
+- `model_without_policy` - a model bound by the route has no usable policy
+
+The JSON result lists the issues under `data.authorization_issues`, each with `uri`, `methods`, `name`, `action`, `type`, `model`, `ability`, `severity` and `recommendation`. The same check is available from the `security` scanner with the `check_authorization` option (off by default). Authorization performed inside controllers (`$this->authorize()`) is not analyzed.
+
+**Examples:**
+```bash
+php artisan dev:auth:audit
+php artisan dev:auth:audit --exclude=admin/horizon --format=json --output=auth-audit.json
+```
+
 ### `dev:env:diff`
 
 Compare environment configuration files.
