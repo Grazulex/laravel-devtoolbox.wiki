@@ -668,6 +668,59 @@ php artisan dev:views --format=json --output=views.json
 
 ---
 
+## 🌍 Localization Commands
+
+### `dev:lang:missing`
+
+Find translation keys that are used in the code but have no translation in one or more locales. The command collects the keys passed to `__()`, `trans()` and `trans_choice()` (and to the `@lang` / `@choice` Blade directives), then looks each of them up in the language files of every locale.
+
+```bash
+php artisan dev:lang:missing [--path=PATH]* [--exclude=PATH]* [--locale=LOCALE]* [--lang-path=DIR] [--fail-on-missing] [--format=FORMAT] [--output=FILE]
+```
+
+**Options:**
+- `--path=PATH` - File or directory to scan for translation calls, absolute or relative to the project root; repeatable (default: `app`, `resources`, `routes`)
+- `--exclude=PATH` - File or directory to skip; repeatable
+- `--locale=LOCALE` - Locale to check; repeatable (default: every locale found in the lang directory)
+- `--lang-path=DIR` - Language directory, absolute or relative to the project root (default: the application lang path)
+- `--fail-on-missing` - Exit with code 1 when at least one translation is missing (CI gate)
+- `--format=FORMAT` - Output format (table, json)
+- `--output=FILE` - Save output to file
+
+**How keys are found:**
+- PHP files are analysed with the PHP tokenizer, so method calls such as `$this->trans()` or `Foo::__()`, comments and strings are ignored; Blade templates are matched with a pattern (Blade comments are ignored).
+- Only literal keys can be checked. Calls whose key is built at runtime (`__($key)`, `__('messages.'.$name)`, `__("messages.$name")`) are counted in `summary.dynamic_calls` and not reported.
+- Namespaced package keys (`package::file.key`) are not checked; they are counted in `summary.namespaced_keys`.
+- The lang directory, `bootstrap/cache`, `storage`, `vendor` and `node_modules` are always skipped.
+
+**How translations are resolved:**
+- A locale is a sub-directory of the lang directory (`lang/fr/`) or a JSON file (`lang/fr.json`); `lang/vendor` is ignored.
+- Like the framework translator, a key is first looked up as a whole in `lang/{locale}.json`, then as `{group}.{item}` in `lang/{locale}/{group}.php` (nested items and sub-directories such as `admin/users.title` are supported). PHP language files are loaded the same way the framework loads them.
+- The fallback locale is not taken into account: a key missing in `fr` is reported even when the application would fall back to `en` at runtime.
+- When the keys of your JSON files are the source-language sentences (`__('Save')`), the source locale usually has no line for them. Use `--locale` to check only the translated locales.
+
+The JSON result lists the keys under `data.missing`, each with `key`, `missing_in` (the locales without a translation) and `usages` (`file` and `line` of every call). `data.locales` gives the locales that were checked and `data.summary` the totals (`used_keys`, `missing_keys`, `missing_translations`, `by_locale`, `dynamic_calls`, `namespaced_keys`, `scanned_files`, `lang_path`).
+
+**Examples:**
+```bash
+# Check every locale of the lang directory
+php artisan dev:lang:missing
+
+# Check only the French and German translations
+php artisan dev:lang:missing --locale=fr --locale=de
+
+# Scan a custom directory, skipping a legacy folder
+php artisan dev:lang:missing --path=src --exclude=src/Legacy
+
+# Fail the build when a used key has no translation
+php artisan dev:lang:missing --fail-on-missing
+
+# Export results
+php artisan dev:lang:missing --format=json --output=lang-missing.json
+```
+
+---
+
 ## 📄 Logging Commands
 
 ### `dev:log:tail`

@@ -64,6 +64,7 @@ Commands for system-level analysis and monitoring:
 - **`dev:middleware`** - Analyze middleware classes
 - **`dev:middlewares:where-used`** - Find middleware usage
 - **`dev:views`** - Scan Blade templates and views
+- **`dev:lang:missing`** - Find translation keys used in the code without a translation in every locale
 - **`dev:log:tail`** - Real-time log monitoring
 
 ## 🚀 Getting Started with Commands
@@ -219,6 +220,7 @@ php artisan dev:providers:timeline --include-deferred
 - `dev:routes:unused`
 - `dev:db:column-usage --unused-only`
 - `dev:views --unused-only`
+- `dev:lang:missing`
 
 #### \"I want to generate documentation\"
 - `dev:model:graph --format=mermaid`

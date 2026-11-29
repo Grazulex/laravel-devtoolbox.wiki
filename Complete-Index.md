@@ -138,6 +138,7 @@ For specific use cases and advanced scenarios:
 | `dev:sql:duplicates` | [Database Commands](Commands-Reference#-database-commands) | N+1 query analysis |
 | `dev:log:tail` | [Commands Reference](Commands-Reference#devlogtail) | Real-time log monitoring |
 | `dev:middlewares:where-used` | [Commands Reference](Commands-Reference#devmiddlewareswhere-used) | Find middleware usage |
+| `dev:lang:missing` | [Commands Reference](Commands-Reference#devlangmissing) | Find used translation keys missing in a locale |
 
 ### By Output Format
 | Format | Commands | Best For |

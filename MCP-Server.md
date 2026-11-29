@@ -251,6 +251,18 @@ Find `env()` calls outside the config directory, which return `null` once the co
 
 Paths are absolute or relative to the project root. `config/`, `bootstrap/cache`, `storage`, `vendor` and `node_modules` are always skipped. Each entry of `data.calls` gives the `file`, `line`, `key` (the variable name, or `null` when it is not a literal string) and the `code` line.
 
+### `devtoolbox-lang-missing`
+Find translation keys used in `__()`, `trans()` and `trans_choice()` calls that have no translation in one or more locales. Reads source files and loads the language files.
+
+| Argument | Type | Default | Required |
+|---|---|---|---|
+| `scan_paths` | array | `app`, `resources`, `routes` | no |
+| `exclude_paths` | array | `[]` | no |
+| `locales` | array | every locale of the lang directory | no |
+| `lang_path` | string | the application lang path | no |
+
+Paths are absolute or relative to the project root. The lang directory, `bootstrap/cache`, `storage`, `vendor` and `node_modules` are always skipped. Each entry of `data.missing` gives the `key`, `missing_in` (the locales without a translation) and `usages` (`file` and `line` of every call). Keys built at runtime cannot be checked and are only counted in `data.summary.dynamic_calls`. See [`dev:lang:missing`](Commands-Reference#devlangmissing) for the lookup rules.
+
 ## 📤 Response format
 
 Every tool returns its result as `structuredContent` — the same JSON envelope produced by `--format=json` on the Artisan command (`metadata` + `data`).
